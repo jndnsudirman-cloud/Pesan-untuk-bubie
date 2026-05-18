@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Bubiee 🤍</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(to bottom, #ffe4e1, #ffb6c1);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            position: relative;
+        }
+        h1 {
+            color: #d63384;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+        /* Bagian Pertanyaan Interaktif */
+        .box-tanya {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            min-height: 120px;
+        }
+        .btn-wrapper {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+            min-height: 60px;
+        }
+        /* Bagian Surat */
+        .box-surat {
+            display: none;
+        }
+        .surat {
+            color: #4a4a4a;
+            font-size: 1rem;
+            line-height: 1.6;
+            text-align: justify;
+            max-height: 280px;
+            overflow-y: auto;
+            padding-right: 8px;
+            margin-bottom: 25px;
+            white-space: pre-wrap;
+        }
+        .surat::-webkit-scrollbar {
+            width: 5px;
+        }
+        .surat::-webkit-scrollbar-thumb {
+            background-color: #ffb6c1;
+            border-radius: 10px;
+        }
+        /* Gaya Tombol */
+        .btn {
+            background: #d63384;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.3);
+            transition: transform 0.2s, background 0.2s;
+        }
+        .btn:active {
+            transform: scale(0.95);
+            background: #b8296c;
+        }
+        /* Tombol Gaa yang menghindar */
+        #btn-gaa {
+            background: #6c757d;
+            box-shadow: 0 5px 15px rgba(108, 117, 125, 0.3);
+            position: absolute;
+            transition: all 0.2s ease;
+        }
+        #btn-kangen {
+            position: absolute;
+            left: 15%;
+        }
+        /* Efek Hati Terbang */
+        .heart {
+            position: fixed;
+            font-size: 24px;
+            animation: fly 2s linear forwards;
+            pointer-events: none;
+            z-index: 999;
+        }
+        @keyframes fly {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-150px) translateX(var(--x)) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<audio id="musik-bg" loop>
+    <source src="https://assets.mixkit.co/music/preview/mixkit-beautiful-dream-493.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="main-card">
+    <h1 id="judul">Halo Bubiee... Minta waktunya bentar dong, aku mau tanya sesuatu 🤍</h1>
+    
+    <div id="box-tanya" class="box-tanya">
+        <p style="color: #666; font-weight: 500;">Kamu kangen aku gaaa?</p>
+        <div class="btn-wrapper">
+            <button id="btn-kangen" class="btn" onclick="bukaSurat(event)">Kangen bgt! 🥰</button>
+            <button id="btn-gaa" class="btn" onmouseover="hindari(this)" onclick="hindari(this)">Gaa 😜</button>
+        </div>
+    </div>
+
+    <div id="box-surat" class="box-surat">
+        <div id="teks-surat" class="surat"></div>
+        <button class="btn" onclick="bikinHati(event)">Klik Aku! 🤍</button>
+    </div>
+</div>
+
+<script>
+    const teksAsli = "Sayang maafin atas semua kesalahan aku yah, akuu minta maaff kalo dulu pernah jahat dan ga ngasih hadiah serta pernah sampe lupa ucapin, aku bener bener minta maaf ya sayang, aku janji aku bakalan tidak seperti itu lagiii. Aku janji bakal berubah sayangg, akuu juga bakalan jadi yang terbaik di kelas dimana pun untuk bubiee. Sayanggg semoga kamu hari ini cepet sembuh yahh, nanti kalau kamu bisa main bilang yah soalnya kayaknya hari ini full bebas, tapi yang penting kamu utamain sembuh dulu hehehe. Yasudahh sayanggg get well soon, kamu mau tau ga sih seberapa besar sayang aku kemu?. Kalo mau di bilang tuh besar bangett tau sayangg karna jujurr aku makin lama makin sayang banget sama kamu. Kamu bener bener aku rasa sebagai tempat rumah aku, tempat cerita keluh kesah aku, tempat buat mood aku bahagia, semangat hidup aku, jantung aku, hati aku, dan masih banyak lagii. Kalau di bilanggg cinta aku kok ga pernah pudar sih jujur yahh aku makin lamaa bukannya memudar malah makin cintaa, makanyaa aku rela ngejar kamuu karna kamuu tuh aku yakinnn kita bisa sayang sampe tua dan nikah bersama. Aku yakinn di kehidupan ini kita pasti bisaa, aku ga mau another life, aku mau di kehidupan sekarangg. Dan sayang aku janji setelah aku punya pekerjaan aku bakal langsung bilang ke ortu kamu dan nemuin langsung aku mauu ngelamar kamuu sayangg. Aku janji aku bakal seriusin kamuu, aku ga main main sama kamu sayangg. Aku bener bener tulus sama kamu, makasihh yah sayang udah nemenin aku terus, maafin aku yang suka egois, keras kepala, gampang marah, tapi jujur aku sayang banget sama kamu bubieee  sayangg cintanya akuu 🤍🤍. Terima kasihh sayanggg sudahhh bacaaa aku mohonn buka wa aku yaa jangan block lagiii mwahhh, Love uu";
+
+    let index = 0;
+
+    function hindari(tombol) {
+        const wrapper = tombol.parentElement;
+        const widthBound = wrapper.clientWidth - tombol.clientWidth;
+        const heightBound = wrapper.clientHeight - tombol.clientHeight;
+
+        const xAcak = Math.floor(Math.random() * widthBound);
+        const yAcak = Math.floor(Math.random() * 80) - 40;
+
+        tombol.style.left = xAcak + 'px';
+        tombol.style.top = yAcak + 'px';
+    }
+
+    function bukaSurat(event) {
+        bikinHati(event);
+        
+        const musik = document.getElementById('musik-bg');
+        musik.play().catch(error => console.log("Musik butuh interaksi user"));
+
+        document.getElementById('judul').innerText = "My Princess 👑";
+        document.getElementById('box-tanya').style.display = 'none';
+        document.getElementById('box-surat').style.display = 'block';
+        
+        mulaiNgetik();
+    }
+
+    function mulaiNgetik() {
+        if (index < teksAsli.length) {
+            document.getElementById('teks-surat').innerHTML += teksAsli.charAt(index);
+            index++;
+            setTimeout(mulaiNgetik, 50);
+            
+            const elemenSurat = document.getElementById('teks-surat');
+            elemenSurat.scrollTop = elemenSurat.scrollHeight;
+        }
+    }
+
+    function bikinHati(event) {
+        for (let i = 0; i < 10; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = '🤍';
+            
+            const xPos = event.clientX ? event.clientX : window.innerWidth / 2;
+            const yPos = event.clientY ? event.clientY : window.innerHeight / 2;
+            
+            heart.style.left = (xPos - 10) + 'px';
+            heart.style.top = (yPos - 10) + 'px';
+            
+            const xArah = (Math.random() - 0.5) * 150;
+            heart.style.setProperty('--x', `${xArah}px`);
+            heart.style.fontSize = Math.random() * (28 - 16) + 16 + 'px';
+            
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 2000);
+        }
+    }
+    
+    window.onload = function() {
+        const btnGaa = document.getElementById('btn-gaa');
+        btnGaa.style.right = '15%';
+    }
+</script>
+
+</body>
+          </html>
+          
